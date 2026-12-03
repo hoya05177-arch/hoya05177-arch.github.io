@@ -311,6 +311,36 @@ p{margin:0}
 .cal-lg .cal-g i.t small{color:#fff}
 .cal-lg .cal-g i.ho.ev::after{bottom:auto;top:10%}
 @media(max-width:700px){.cal-lg .cal-g i small{display:none}}
+.ghead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ghead h3,.gsub{font:600 17px "Noto Sans KR",sans-serif;margin:0;color:var(--mute)}
+.gsub{margin-top:28px}
+.ghead span{font-size:13px;color:var(--mute)}
+.patches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pcard{border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.pcard.lol{border-top:6px solid #c8aa6e}
+.pcard.tft{border-top:6px solid var(--red)}
+.ptop{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.pgame{font-weight:700}
+.pdate{color:var(--mute);font-variant-numeric:tabular-nums}
+.pnum{margin:0;font:600 clamp(48px,6vw,76px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em}
+.pnum em{display:block;font:500 15px "Noto Sans KR",sans-serif;letter-spacing:0;color:var(--red);margin-top:8px;font-style:normal}
+.psum{font-size:15.5px}
+.pchg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pchg span{font-size:13.5px;padding:4px 10px;border-radius:999px;background:var(--soft)}
+.pchg .lab{background:none;padding-left:0;font-weight:700;min-width:3.2em}
+.pchg .up{color:#2f8a4b}.pchg .dn{color:var(--red)}
+.plist{margin:0;padding-left:1.1em;font-size:14.5px;color:var(--mute)}
+.plist li+li{margin-top:4px}
+.pnext{font-size:14px;color:var(--mute)}
+.plink{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600;font-size:14.5px}
+.plink:hover,.plink:focus-visible{background:var(--ink);color:var(--bg)}
+.pold{margin-top:20px}
+.olds{list-style:none;margin:0;padding:0 0 8px}
+.olds a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--soft);text-decoration:none}
+.olds a:hover b{color:var(--red)}
+.olds b{font-weight:600}
+.olds span{color:var(--mute);font-size:14px}
+@media(max-width:760px){.patches{grid-template-columns:minmax(0,1fr)}}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:18px 28px;font-size:14px;color:var(--mute)}
 @media(max-width:900px){.bar{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .h9{display:none}.study{grid-template-columns:minmax(0,1fr)}.list{border-right:0;order:2}.plate{position:static;order:1;padding-left:0;border-bottom:1px solid var(--line)}.fig{max-height:none;max-width:460px}.sec,.about{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}.sub{grid-template-columns:minmax(0,1fr)}.sub div:nth-child(odd){border-right:0}.sub div:nth-child(even){padding-left:0}.item{grid-template-columns:2.6em minmax(0,1fr);padding-right:0}.item .st{grid-column:2}}
@@ -426,6 +456,35 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
         </div>
       </div>
       <div class="hcol" id="panGame" role="tabpanel" aria-labelledby="tabGame" hidden>
+        <div class="ghead"><h3>요즘 하는 게임 · 최신 패치</h3><span>2026년 12월 3일 확인</span></div>
+        <div class="patches">
+          <article class="pcard lol">
+            <div class="ptop"><span class="pgame">리그 오브 레전드</span><span class="pdate">2026.11.18</span></div>
+            <p class="pnum">26.23</p>
+            <p class="psum">겨울 맵이 돌아온 패치예요. 팀 음성 채팅 테스트가 시작됐고, 챔피언·아이템 밸런스와 아수라장·아레나 조정이 들어갔어요.</p>
+            <div class="pchg"><span class="lab up">상향</span><span>애니</span><span>아지르</span><span>바드</span><span>이즈리얼</span><span>갈리오</span><span>나르</span><span>크산테</span><span>멜</span><span>벨코즈</span><span>바이</span></div>
+            <div class="pchg"><span class="lab dn">하향</span><span>르블랑</span><span>마스터 이</span><span>신드라</span></div>
+            <p class="pnext">다음 패치 26.24에는 겨울 테마 신규 스킨이 나올 예정이에요.</p>
+            <a class="plink" href="https://www.leagueoflegends.com/ko-kr/news/game-updates/league-of-legends-patch-26-23-notes/" target="_blank" rel="noopener">패치 노트 보기 ↗</a>
+          </article>
+          <article class="pcard tft">
+            <div class="ptop"><span class="pgame">전략적 팀 전투</span><span class="pdate">2026.12.02</span></div>
+            <p class="pnum">19.1 <em>새 세트 · 프리즘 투어</em></p>
+            <p class="psum">음악을 주제로 한 새 세트가 시작됐어요. 94명의 챔피언이 여러 음악 장르로 나뉘고, 해금 체계가 다시 들어왔어요.</p>
+            <div class="pchg"><span class="lab">주요 특성</span><span>HEARTSTEEL</span><span>K/DA</span><span>펜타킬</span><span>True Damage</span><span>Ionic Spark</span></div>
+            <ul class="plist"><li>2·3단계 공동 선택 라운드 삭제, 신규 시작 조우자 추가</li><li>피바라기, 푸른 파수꾼, 크라운가드 등 핵심 아이템 개편</li><li>신호 기능 복귀, 투어 컬렉션 도입</li></ul>
+            <a class="plink" href="https://teamfighttactics.leagueoflegends.com/ko-kr/news/game-updates/teamfight-tactics-patch-19-1" target="_blank" rel="noopener">패치 노트 보기 ↗</a>
+          </article>
+        </div>
+        <details class="past pold"><summary><span>지난 패치</span><em>롤 26.22·26.21 · 롤체 18.7·18.6</em></summary>
+          <ul class="olds">
+            <li><a href="https://www.leagueoflegends.com/ko-kr/news/game-updates/league-of-legends-patch-26-22-notes" target="_blank" rel="noopener"><b>롤 26.22</b><span>2026.11.04</span></a></li>
+            <li><a href="https://www.leagueoflegends.com/ko-kr/news/game-updates/league-of-legends-patch-26-21-notes" target="_blank" rel="noopener"><b>롤 26.21</b><span>2026.10.21</span></a></li>
+            <li><a href="https://teamfighttactics.leagueoflegends.com/ko-kr/news/game-updates/teamfight-tactics-patch-18-7" target="_blank" rel="noopener"><b>롤체 18.7</b><span>2026.11.18 · 신비의 숲 마지막 패치</span></a></li>
+            <li><a href="https://teamfighttactics.leagueoflegends.com/ko-kr/news/game-updates/teamfight-tactics-patch-18-6" target="_blank" rel="noopener"><b>롤체 18.6</b><span>2026.11.04</span></a></li>
+          </ul>
+        </details>
+        <h3 class="gsub">그 밖에</h3>
         <div class="game">
           <svg viewBox="0 0 120 120" aria-hidden="true" class="blk">
             <rect x="20" y="14" width="80" height="26" rx="4" fill="var(--ink)"/>
