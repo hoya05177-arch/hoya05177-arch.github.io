@@ -404,6 +404,11 @@ p{margin:0}
 .quick a:hover,.quick a:focus-visible{background:var(--ink);color:var(--bg)}
 @media(max-width:760px){.whead{grid-template-columns:minmax(0,1fr)}.whead .side{padding-bottom:0}.scene .tag{display:none}}
 @media(prefers-reduced-motion:reduce){.swing,.steam{animation:none}.obj .lift,.obj .lift2{transition:none}}
+.scene .scrc{opacity:0;transition:opacity .35s ease}
+.scene .scroff{opacity:.35;font-size:15px;transition:opacity .3s}
+.scene .obj:has(.ctrl:hover) .scrc,.scene .obj:focus-visible .scrc{opacity:1}
+.scene .obj:has(.ctrl:hover) .scroff,.scene .obj:focus-visible .scroff{opacity:0}
+.scene .ctrl{cursor:pointer}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:18px 28px;font-size:14px;color:var(--mute)}
 @media(max-width:900px){.bar{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .h9{display:none}.study{grid-template-columns:minmax(0,1fr)}.list{border-right:0;order:2}.plate{position:static;order:1;padding-left:0;border-bottom:1px solid var(--line)}.fig{max-height:none;max-width:460px}.sec,.about{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}.sub{grid-template-columns:minmax(0,1fr)}.sub div:nth-child(odd){border-right:0}.sub div:nth-child(even){padding-left:0}.item{grid-template-columns:2.6em minmax(0,1fr);padding-right:0}.item .st{grid-column:2}}
@@ -507,12 +512,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
         <g class="lift ln">
           <rect width="320" height="210" rx="8" class="inkfill"/>
           <rect x="12" y="12" width="296" height="174" rx="2" class="sb e"/>
-          <text x="32" y="62" class="sx onink scr1">LoL 26.23</text>
+          <g class="scrc"><text x="32" y="62" class="sx onink scr1">LoL 26.23</text>
           <text x="32" y="98" class="sx onink scr2">TFT 19.1 · 프리즘 투어</text>
           <line x1="32" x2="150" y1="130" y2="130" class="sb a"/>
           <line x1="32" x2="230" y1="148" y2="148" class="sb b"/>
           <line x1="32" x2="190" y1="166" y2="166" class="sb c"/>
-          <circle cx="290" cy="172" r="5" class="sb d"/>
+          <circle cx="290" cy="172" r="5" class="sb d"/></g>
+          <text x="160" y="104" text-anchor="middle" class="sx onink scroff">컨트롤러를 잡아 보세요</text>
         </g>
         
       </g>
