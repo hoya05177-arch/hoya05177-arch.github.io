@@ -304,6 +304,13 @@ p{margin:0}
 @keyframes ttlUp{from{opacity:0;transform:translateY(.35em);letter-spacing:-.02em}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.pg-in *{animation:none!important}}
+.cal-g i.ho{color:var(--red)}
+.cal-g i.o.ho{color:var(--mute)}
+.cal-g i small{display:none}
+.cal-lg .cal-g i small{display:block;position:absolute;left:0;right:0;bottom:-2px;font:500 11px/1.1 "Noto Sans KR",sans-serif;color:var(--red);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.cal-lg .cal-g i.t small{color:#fff}
+.cal-lg .cal-g i.ho.ev::after{bottom:auto;top:10%}
+@media(max-width:700px){.cal-lg .cal-g i small{display:none}}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:18px 28px;font-size:14px;color:var(--mute)}
 @media(max-width:900px){.bar{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .h9{display:none}.study{grid-template-columns:minmax(0,1fr)}.list{border-right:0;order:2}.plate{position:static;order:1;padding-left:0;border-bottom:1px solid var(--line)}.fig{max-height:none;max-width:460px}.sec,.about{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}.sub{grid-template-columns:minmax(0,1fr)}.sub div:nth-child(odd){border-right:0}.sub div:nth-child(even){padding-left:0}.item{grid-template-columns:2.6em minmax(0,1fr);padding-right:0}.item .st{grid-column:2}}
@@ -555,6 +562,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   };
   window.addEventListener('hashchange', route); route();
 
+  const HOL = {"2026-01-01": "신정", "2026-02-16": "설날 연휴", "2026-02-17": "설날", "2026-02-18": "설날 연휴", "2026-03-01": "삼일절", "2026-03-02": "대체공휴일", "2026-05-01": "노동절", "2026-05-05": "어린이날", "2026-05-24": "부처님오신날", "2026-05-25": "대체공휴일", "2026-06-03": "지방선거", "2026-06-06": "현충일", "2026-07-17": "제헌절", "2026-08-15": "광복절", "2026-08-17": "대체공휴일", "2026-09-24": "추석 연휴", "2026-09-25": "추석", "2026-09-26": "추석 연휴", "2026-10-03": "개천절", "2026-10-05": "대체공휴일", "2026-10-09": "한글날", "2026-12-25": "성탄절", "2027-01-01": "신정", "2027-02-06": "설날 연휴", "2027-02-07": "설날", "2027-02-08": "설날 연휴", "2027-02-09": "대체공휴일", "2027-03-01": "삼일절", "2027-05-01": "노동절", "2027-05-03": "대체공휴일", "2027-05-05": "어린이날", "2027-05-13": "부처님오신날", "2027-06-06": "현충일", "2027-07-17": "제헌절", "2027-07-19": "대체공휴일", "2027-08-15": "광복절", "2027-08-16": "대체공휴일", "2027-09-14": "추석 연휴", "2027-09-15": "추석", "2027-09-16": "추석 연휴", "2027-10-03": "개천절", "2027-10-04": "대체공휴일", "2027-10-09": "한글날", "2027-10-11": "대체공휴일", "2027-12-25": "성탄절", "2027-12-27": "대체공휴일"};
   const EV = [{"title": "2026 기술고도화 및 실증지원 Tech Value UP 심화 교육 프로그램", "date": "2026-12-03", "end": "", "time": "13:00", "mt": "출장"}, {"title": "가상융합센터 홀로그램 설치", "date": "2026-12-07", "end": "", "time": "", "mt": "출장"}, {"title": "가상융합센터 홀로그램 전시", "date": "2026-12-09", "end": "", "time": "", "mt": "출장"}, {"title": "전북대 창중대 12월 인건비 지출", "date": "2026-12-14", "end": "", "time": "", "mt": "기타"}, {"title": "호서대 창중대 서류 마감", "date": "2026-12-18", "end": "", "time": "", "mt": "기타"}, {"title": "홍콩 여행", "date": "2027-01-14", "end": "2027-01-17", "time": "", "mt": "기타"}];
   const key = (y,m,d)=>`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
   const pd = k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
@@ -567,7 +575,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   const drawEv = ()=>{
     const n = seoul(), today = key(n.y,n.m,n.d);
     let list, scope;
-    if(SEL){list=EV.filter(e=>e.date<=SEL&&(e.end||e.date)>=SEL);const t=pd(SEL);scope=`${t.getMonth()+1}월 ${t.getDate()}일 (${WD[t.getDay()]}) 일정`}
+    if(SEL){list=EV.filter(e=>e.date<=SEL&&(e.end||e.date)>=SEL);const t=pd(SEL);scope=`${t.getMonth()+1}월 ${t.getDate()}일 (${WD[t.getDay()]})${HOL[SEL]?' · '+HOL[SEL]:''} 일정`}
     else{const lt=pd(today);lt.setDate(lt.getDate()+13);const lim=key(lt.getFullYear(),lt.getMonth(),lt.getDate());list=EV.filter(e=>(e.end||e.date)>=today&&e.date<=lim);scope=`다가오는 2주 · ${fmt(today)}–${fmt(lim)}`}
     list.sort((a,b)=>a.date.localeCompare(b.date));
     document.getElementById('evScope').textContent = scope;
@@ -599,7 +607,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
     document.getElementById('calTitle').textContent = `${cal.y}년 ${cal.m+1}월`;
     const wd='일월화수목금토'[new Date(now.y,now.m,now.d).getDay()];
     document.getElementById('calToday').textContent = `오늘 ${now.m+1}월 ${now.d}일 (${wd})`;
-    document.getElementById('calDays').innerHTML = cells.map((c,i)=>`<i class="${[c.o?'o':'',i%7===0?'su':'',c.t?'t':'',c.k&&EVD.has(c.k)?'ev':'',c.k&&c.k===SEL?'sel':''].join(' ').trim()}"${c.k?` data-k="${c.k}" role="button" tabindex="0"`:''}${c.t?' aria-current="date"':''}>${c.d}</i>`).join('');
+    document.getElementById('calDays').innerHTML = cells.map((c,i)=>`<i class="${[c.o?'o':'',i%7===0?'su':'',c.k&&HOL[c.k]?'ho':'',c.t?'t':'',c.k&&EVD.has(c.k)?'ev':'',c.k&&c.k===SEL?'sel':''].join(' ').trim()}"${c.k?` data-k="${c.k}" role="button" tabindex="0"`:''}${c.k&&HOL[c.k]?` title="${HOL[c.k]}" aria-label="${c.d}일 ${HOL[c.k]}"`:''}${c.t?' aria-current="date"':''}>${c.d}${c.k&&HOL[c.k]?`<small>${HOL[c.k]}</small>`:''}</i>`).join('');
   };
   const calReset = ()=>{const n=seoul();cal.y=n.y;cal.m=n.m;drawCal()};
   const calMove = k=>{cal.m+=k;if(cal.m<0){cal.m=11;cal.y--}if(cal.m>11){cal.m=0;cal.y++}drawCal()};
