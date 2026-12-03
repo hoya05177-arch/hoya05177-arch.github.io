@@ -167,7 +167,7 @@ p{margin:0}
 .plate{padding-top:0}
 .sec h2 .h2s{display:block;font:400 15px/1.5 "Noto Sans KR",sans-serif;letter-spacing:0;color:var(--mute);margin-top:12px}
 .sec h2::before{content:"";display:block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-bottom:16px}
-@media(max-width:600px){.clk{display:none}.bar{justify-content:center;padding-block:8px}.bar>a:first-child{width:100%;text-align:center}.bar .links a{padding:8px 12px}}
+@media(max-width:600px){.bar{padding-block:4px}}
 .htabs{display:inline-flex;gap:4px;padding:6px;border-radius:999px;background:var(--soft);margin-bottom:clamp(20px,3vw,36px)}
 .htab{padding:12px 28px;border-radius:999px;text-decoration:none;font:600 17px "Noto Sans KR",sans-serif;min-width:96px;text-align:center}
 .htab:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
@@ -453,7 +453,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 <body>
 <nav class="bar pad" aria-label="메뉴">
   <a href="#"><span class="dot"></span>광호의 작업실</a>
-  <div class="links"><a href="#schedule">일정</a><a href="#business">사업</a><a href="#hobby">취미</a><a href="#about">소개</a></div>
+  
   <span class="tag clk" id="clock" aria-label="서울 현재 시각"></span>
 </nav>
 
