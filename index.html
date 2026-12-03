@@ -409,6 +409,41 @@ p{margin:0}
 .scene .obj:has(.ctrl:hover) .scrc,.scene .obj:focus-visible .scrc{opacity:1}
 .scene .obj:has(.ctrl:hover) .scroff,.scene .obj:focus-visible .scroff{opacity:0}
 .scene .ctrl{cursor:pointer}
+.dsec{padding-block:clamp(28px,4vw,56px);border-bottom:1px solid var(--line)}
+.dgrid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.dres{border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4vw,48px);min-height:420px;display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative;overflow:hidden}
+.dres::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--red)}
+.dk{font-size:15px;color:var(--red);font-weight:600}
+.dname{margin:0;font:700 clamp(56px,8vw,112px)/1.02 "Noto Sans KR",sans-serif;letter-spacing:-.04em;overflow-wrap:anywhere;min-height:1.05em}
+.dname.rolling{color:var(--mute);filter:blur(.6px)}
+.dname.land{animation:land .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes land{from{transform:scale(.85);opacity:.3}}
+.dtags{font-size:16px;color:var(--mute)}
+.dbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.dgo,.dno{all:unset;box-sizing:border-box;cursor:pointer;min-height:52px;padding:0 26px;border-radius:999px;font:700 17px "Noto Sans KR",sans-serif;display:inline-flex;align-items:center}
+.dgo{background:var(--ink);color:var(--bg)}
+.dgo:hover,.dgo:focus-visible{background:var(--red);color:#fff}
+.dgo:disabled{opacity:.4;cursor:default;background:var(--ink)}
+.dno{border:1.5px solid var(--ink)}
+.dno:hover,.dno:focus-visible{background:var(--soft)}
+.dno:disabled{opacity:.35;cursor:default}
+.dopt fieldset{border:0;margin:0 0 22px;padding:0}
+.dopt legend{font:600 17px "Noto Sans KR",sans-serif;margin-bottom:10px;padding:0}
+.dopt legend span{font-size:13px;font-weight:400;color:var(--mute);margin-left:6px}
+.dchips{display:flex;flex-wrap:wrap;gap:8px}
+.dchip{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-size:15px;display:inline-flex;align-items:center}
+.dchip:hover{background:var(--soft)}
+.dchip:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.dchip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dskip{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px;cursor:pointer}
+.dskip input{width:20px;height:20px;accent-color:var(--red)}
+.dhist{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.dhist p{font-size:14px;color:var(--mute);margin:0 0 8px}
+.dhist ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.dhist li{font-size:14px;padding:5px 12px;border-radius:999px;background:var(--soft)}
+.dhist li:first-child:not(.empty){background:var(--red);color:#fff}
+.dhist li.empty{background:none;padding-left:0;color:var(--mute)}
+@media(max-width:800px){.dgrid2{grid-template-columns:minmax(0,1fr)}.dres{min-height:320px}}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:18px 28px;font-size:14px;color:var(--mute)}
 @media(max-width:900px){.bar{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .h9{display:none}.study{grid-template-columns:minmax(0,1fr)}.list{border-right:0;order:2}.plate{position:static;order:1;padding-left:0;border-bottom:1px solid var(--line)}.fig{max-height:none;max-width:460px}.sec,.about{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}.sub{grid-template-columns:minmax(0,1fr)}.sub div:nth-child(odd){border-right:0}.sub div:nth-child(even){padding-left:0}.item{grid-template-columns:2.6em minmax(0,1fr);padding-right:0}.item .st{grid-column:2}}
@@ -428,7 +463,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   <p class="side"><b>장광호</b>의 작업실입니다. 벽에 걸린 것, 책상 위에 놓인 것을 눌러 보세요.</p>
 </header>
 <section class="room" aria-label="작업실 그림">
-  <svg class="scene" viewBox="0 0 1200 560" role="img" aria-label="작업실 벽과 책상 선 그림. 달력은 일정, 엽서는 여행, 게임 컨트롤러는 게임, 액자는 사업, 사원증은 소개, 서류철은 지원사업으로 이어집니다.">
+  <svg class="scene" viewBox="0 0 1200 560" role="img" aria-label="작업실 벽과 책상 선 그림. 그릇은 저녁 메뉴 추천, 달력은 일정, 엽서는 여행, 게임 컨트롤러는 게임, 액자는 사업, 사원증은 소개, 서류철은 지원사업으로 이어집니다.">
     <defs>
       <pattern id="peg" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.6" fill="var(--line)" opacity=".35"/></pattern>
     </defs>
@@ -547,6 +582,21 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
       </g>
     </a>
 
+
+    <a href="#dinner" class="obj" aria-label="저녁 메뉴 추천 보기">
+      <g transform="translate(568 404)">
+        <rect x="-10" y="-44" width="150" height="114" fill="transparent"/>
+        <g class="lift ln">
+          <path d="M30 -16 q8 -10 0 -20 M52 -16 q8 -10 0 -20 M74 -16 q8 -10 0 -20" class="steam thin"/>
+          <line x1="70" y1="-34" x2="132" y2="-6" class="thick"/><line x1="78" y1="-40" x2="136" y2="-14" class="thick"/>
+          <path d="M0 4 H112 C112 40 88 62 56 62 C24 62 0 40 0 4Z" class="fillbg"/>
+          <line x1="-6" x2="118" y1="4" y2="4" class="thick"/>
+          <path d="M18 22 H94" class="redln"/>
+          <rect x="36" y="62" width="40" height="4" class="inkfill"/>
+        </g>
+        <g class="tag" transform="translate(24 -78)"><rect width="64" height="30" rx="15"/><text x="32" y="20" text-anchor="middle">저녁</text></g>
+      </g>
+    </a>
     <g transform="translate(470 414)" class="ln">
       <rect width="42" height="56" class="fillbg"/><path d="M42 14 h10 a10 10 0 0 1 0 22 h-10" fill="none"/>
       <path d="M12 -8 q6 -10 0 -18 M26 -8 q6 -10 0 -18" class="steam thin" fill="none"/>
@@ -558,7 +608,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
     </g>
   </svg>
   <nav class="quick" aria-label="바로가기">
-    <a href="#schedule">일정</a><a href="#travel">여행</a><a href="#game">게임</a><a href="#business">사업</a><a href="#about">소개</a><a href="https://claude.ai/artifact/PDeQVCnhQvbdSTq1G7Hvwh" target="_blank" rel="noopener">지원사업 ↗</a>
+    <a href="#schedule">일정</a><a href="#travel">여행</a><a href="#game">게임</a><a href="#business">사업</a><a href="#dinner">저녁 메뉴</a><a href="#about">소개</a><a href="https://claude.ai/artifact/PDeQVCnhQvbdSTq1G7Hvwh" target="_blank" rel="noopener">지원사업 ↗</a>
   </nav>
 </section>
 
@@ -614,6 +664,35 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
                     <div><span>이메일</span><b><a href="mailto:hoya05177@gmail.com">hoya05177@gmail.com</a></b></div>
           
         </dl>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="dinnerpage" hidden>
+  <header class="hero pad">
+    <h1 class="big"><small>오늘 저녁 뭐 먹지</small>Dinner</h1>
+    <div class="side">
+      <p>고민될 때 한 번 눌러 보세요. 종류와 상황을 고르면 그 안에서 골라 드려요.</p>
+      <a class="go" href="#">← Workroom으로 돌아가기</a>
+    </div>
+  </header>
+  <section class="dsec pad" aria-label="저녁 메뉴 추천">
+    <div class="dgrid2">
+      <div class="dres" aria-live="polite">
+        <p class="dk" id="dKind">오늘의 저녁</p>
+        <p class="dname" id="dName">뭐 먹지?</p>
+        <p class="dtags" id="dTags">아래 버튼을 눌러 보세요</p>
+        <div class="dbtns">
+          <button type="button" class="dgo" id="dGo">메뉴 뽑기</button>
+          <button type="button" class="dno" id="dNo" disabled>이건 별로, 다시</button>
+        </div>
+      </div>
+      <div class="dopt">
+        <fieldset><legend>종류</legend><div class="dchips" id="dCat"></div></fieldset>
+        <fieldset><legend>상황 <span>여러 개 고를 수 있어요</span></legend><div class="dchips" id="dMood"></div></fieldset>
+        <label class="dskip"><input type="checkbox" id="dSkip" checked> 최근에 나온 메뉴는 빼기</label>
+        <div class="dhist"><p>최근 뽑은 메뉴</p><ol id="dHist"><li class="empty">아직 없어요</li></ol></div>
       </div>
     </div>
   </section>
@@ -790,7 +869,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   };
   ($('art').addEventListener||(()=>{})).call($('art'),'click', ()=>show(cur));
 
-  const PAGES = {schedule:'schedpage', index:'schedpage', about:'aboutpage', business:'bizpage', hobby:'hobbypage', travel:'hobbypage', game:'hobbypage'};
+  const PAGES = {dinner:'dinnerpage', schedule:'schedpage', index:'schedpage', about:'aboutpage', business:'bizpage', hobby:'hobbypage', travel:'hobbypage', game:'hobbypage'};
   const STILL = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let lastPage = null, first = true;
   const pageEl = id => document.getElementById(id || 'homepage');
@@ -971,6 +1050,30 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
     const hands=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const H=+p.find(x=>x.type==='hour').value,M=+p.find(x=>x.type==='minute').value;
       const hh=document.getElementById('hH'),mm=document.getElementById('hM');if(hh)hh.setAttribute('transform',`rotate(${(H%12)*30+M/2})`);if(mm)mm.setAttribute('transform',`rotate(${M*6})`)};
     hands(); setInterval(hands,20000);
+  }
+
+  {
+    const MENU=[{"n": "김치찌개", "c": "한식", "t": ["국물", "든든", "혼밥"]}, {"n": "된장찌개", "c": "한식", "t": ["국물", "가볍게", "혼밥"]}, {"n": "부대찌개", "c": "한식", "t": ["국물", "여럿", "매운"]}, {"n": "순두부찌개", "c": "한식", "t": ["국물", "매운", "혼밥"]}, {"n": "제육볶음", "c": "한식", "t": ["든든", "매운", "혼밥"]}, {"n": "삼겹살", "c": "한식", "t": ["여럿", "든든"]}, {"n": "닭갈비", "c": "한식", "t": ["여럿", "매운", "든든"]}, {"n": "감자탕", "c": "한식", "t": ["국물", "여럿", "든든"]}, {"n": "국밥", "c": "한식", "t": ["국물", "혼밥", "든든"]}, {"n": "비빔밥", "c": "한식", "t": ["가볍게", "혼밥"]}, {"n": "불고기", "c": "한식", "t": ["든든", "여럿"]}, {"n": "갈비탕", "c": "한식", "t": ["국물", "든든"]}, {"n": "칼국수", "c": "한식", "t": ["국물", "가볍게"]}, {"n": "냉면", "c": "한식", "t": ["가볍게"]}, {"n": "보쌈", "c": "한식", "t": ["여럿", "든든"]}, {"n": "족발", "c": "한식", "t": ["여럿", "든든"]}, {"n": "닭볶음탕", "c": "한식", "t": ["매운", "여럿", "국물"]}, {"n": "쭈꾸미볶음", "c": "한식", "t": ["매운", "든든"]}, {"n": "곱창", "c": "한식", "t": ["여럿", "든든"]}, {"n": "생선구이", "c": "한식", "t": ["가볍게", "혼밥"]}, {"n": "짜장면", "c": "중식", "t": ["혼밥", "든든"]}, {"n": "짬뽕", "c": "중식", "t": ["국물", "매운"]}, {"n": "탕수육", "c": "중식", "t": ["여럿"]}, {"n": "마라탕", "c": "중식", "t": ["국물", "매운", "혼밥"]}, {"n": "마라샹궈", "c": "중식", "t": ["매운", "여럿"]}, {"n": "볶음밥", "c": "중식", "t": ["혼밥", "든든"]}, {"n": "양꼬치", "c": "중식", "t": ["여럿"]}, {"n": "훠궈", "c": "중식", "t": ["국물", "매운", "여럿"]}, {"n": "초밥", "c": "일식", "t": ["가볍게", "여럿"]}, {"n": "돈카츠", "c": "일식", "t": ["든든", "혼밥"]}, {"n": "라멘", "c": "일식", "t": ["국물", "혼밥"]}, {"n": "우동", "c": "일식", "t": ["국물", "가볍게"]}, {"n": "규동", "c": "일식", "t": ["혼밥", "든든"]}, {"n": "회덮밥", "c": "일식", "t": ["가볍게", "혼밥"]}, {"n": "오코노미야키", "c": "일식", "t": ["여럿"]}, {"n": "텐동", "c": "일식", "t": ["든든", "혼밥"]}, {"n": "파스타", "c": "양식", "t": ["혼밥", "가볍게"]}, {"n": "피자", "c": "양식", "t": ["여럿", "든든"]}, {"n": "햄버거", "c": "양식", "t": ["혼밥", "든든"]}, {"n": "스테이크", "c": "양식", "t": ["든든"]}, {"n": "샐러드", "c": "양식", "t": ["가볍게", "혼밥"]}, {"n": "리조또", "c": "양식", "t": ["가볍게"]}, {"n": "치킨", "c": "양식", "t": ["여럿", "든든"]}, {"n": "타코", "c": "양식", "t": ["가볍게", "여럿"]}, {"n": "떡볶이", "c": "분식", "t": ["매운", "혼밥"]}, {"n": "김밥", "c": "분식", "t": ["가볍게", "혼밥"]}, {"n": "라면", "c": "분식", "t": ["국물", "혼밥", "매운"]}, {"n": "순대", "c": "분식", "t": ["가볍게"]}, {"n": "쫄면", "c": "분식", "t": ["매운", "가볍게"]}, {"n": "돈까스 김밥", "c": "분식", "t": ["혼밥"]}, {"n": "쌀국수", "c": "아시안", "t": ["국물", "가볍게", "혼밥"]}, {"n": "팟타이", "c": "아시안", "t": ["혼밥"]}, {"n": "분짜", "c": "아시안", "t": ["가볍게"]}, {"n": "커리", "c": "아시안", "t": ["든든", "혼밥"]}, {"n": "나시고렝", "c": "아시안", "t": ["혼밥", "매운"]}, {"n": "반미", "c": "아시안", "t": ["가볍게", "혼밥"]}];
+    const CATS=['전체','한식','중식','일식','양식','분식','아시안'], MOODS=['혼밥','여럿','가볍게','든든','국물','매운'];
+    const ML={혼밥:'혼밥',여럿:'여럿이',가볍게:'가볍게',든든:'든든하게',국물:'국물',매운:'매운 거'};
+    let cat='전체', moods=new Set(), last=null, hist=[];
+    try{const h=JSON.parse(localStorage.getItem('workroom.dinner')||'[]');if(Array.isArray(h))hist=h.filter(x=>typeof x==='string').slice(0,6)}catch(e){}
+    const $d=id=>document.getElementById(id);
+    const chip=(box,arr,isOn,label,onClick)=>{box.textContent='';arr.forEach(v=>{const b=document.createElement('button');b.type='button';b.className='dchip';b.textContent=label(v);b.setAttribute('aria-pressed',String(isOn(v)));b.addEventListener('click',()=>{onClick(v);draw()});box.appendChild(b)})};
+    const pool=()=>{let p=MENU.filter(m=>(cat==='전체'||m.c===cat)&&[...moods].every(x=>m.t.includes(x)));if($d('dSkip').checked){const q=p.filter(m=>!hist.slice(0,3).includes(m.n)&&m.n!==last);if(q.length)p=q}return p};
+    const drawHist=()=>{const ol=$d('dHist');ol.textContent='';if(!hist.length){const li=document.createElement('li');li.className='empty';li.textContent='아직 없어요';ol.appendChild(li);return}hist.forEach(n=>{const li=document.createElement('li');li.textContent=n;ol.appendChild(li)})};
+    const draw=()=>{chip($d('dCat'),CATS,v=>v===cat,v=>v,v=>{cat=v});chip($d('dMood'),MOODS,v=>moods.has(v),v=>ML[v],v=>{moods.has(v)?moods.delete(v):moods.add(v)});
+      const n=pool().length;$d('dGo').textContent=n?`메뉴 뽑기 · ${n}개 중`:'조건에 맞는 메뉴가 없어요';$d('dGo').disabled=!n;drawHist()};
+    let spinning=false;
+    const spin=()=>{const p=pool();if(!p.length||spinning)return;spinning=true;const name=$d('dName');name.classList.add('rolling');$d('dNo').disabled=true;
+      const pick=p[Math.floor(Math.random()*p.length)];let i=0;const steps=STILL?1:14;
+      const tick=()=>{if(i<steps-1){name.textContent=MENU[Math.floor(Math.random()*MENU.length)].n;i++;setTimeout(tick,40+i*i*2.2)}else{
+        name.textContent=pick.n;name.classList.remove('rolling');void name.offsetWidth;name.classList.add('land');
+        $d('dKind').textContent=`오늘의 저녁 · ${pick.c}`;$d('dTags').textContent=pick.t.map(x=>ML[x]).join(' · ');
+        last=pick.n;hist=[pick.n,...hist.filter(x=>x!==pick.n)].slice(0,6);try{localStorage.setItem('workroom.dinner',JSON.stringify(hist))}catch(e){}
+        spinning=false;$d('dNo').disabled=false;$d('dGo').textContent='다른 메뉴 뽑기';draw();$d('dGo').textContent=`다시 뽑기 · ${pool().length}개 중`}};tick()};
+    $d('dGo').addEventListener('click',spin);$d('dNo').addEventListener('click',spin);$d('dSkip').addEventListener('change',draw);
+    draw();
   }
 
   const clock = document.getElementById('clock');
