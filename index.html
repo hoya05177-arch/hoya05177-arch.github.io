@@ -290,7 +290,6 @@ p{margin:0}
 .past[open] summary::after{content:"−"}
 .past summary:hover span{color:var(--red)}
 .past summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-#homepage .hero{min-height:calc(100svh - 120px);align-content:end}
 .bar{view-transition-name:topbar}
 ::view-transition-old(root){animation:pgOut .22s ease-in both}
 ::view-transition-new(root){animation:pgIn .5s cubic-bezier(.2,.8,.2,1) both}
@@ -354,6 +353,42 @@ p{margin:0}
 @keyframes slideR{from{opacity:0;transform:translateX(60px)}}
 @keyframes slideL{from{opacity:0;transform:translateX(-60px)}}
 @media(prefers-reduced-motion:reduce){.hind{transition:none}.hcol.from-r,.hcol.from-l,.hcol.from-r *,.hcol.from-l *{animation:none!important}}
+#homepage{--obj:#151515;--wall:light-dark(#dcdad4,#1c1c1b);--wallhole:light-dark(#c4c2bb,#2b2b29);--desk1:light-dark(#c99b68,#6b4c30);--desk2:light-dark(#b78653,#5a3f27);--desk3:light-dark(#a87a4a,#4a3320);--paper:light-dark(#fbfaf6,#efece4);--paper2:light-dark(#f1eee6,#dcd8cd);--soft2:light-dark(#dedbd3,#cfcac0);--ink2:light-dark(#2a2a2a,#0c0c0c)}
+.whead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,24em);gap:16px;align-items:end;padding-block:clamp(24px,4vw,48px) 20px}
+.whead .big{font-size:clamp(56px,10vw,150px)}
+.whead .side{font-size:15px;color:var(--mute);padding-bottom:14px}
+.whead .side b{color:var(--ink)}
+.room{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--wall)}
+.scene{display:block;width:100%;height:auto;max-height:78svh;margin:0 auto}
+.stx{font-family:"Noto Sans KR",sans-serif;fill:#151515}
+.stx.day{font:700 120px "Inter Tight",sans-serif;letter-spacing:-.04em}
+.stx.wt{fill:#fff;font-weight:700;font-size:24px}
+.stx.md{font-size:20px;font-weight:700}
+.stx.sm{font-size:16px;font-weight:600}
+.stx.xs{font-size:13px;font-weight:600;letter-spacing:.04em}
+.stx.mute{fill:#77746c}
+.stx.lbl{fill:var(--ink)}
+.stx.scr1{fill:#f2e6c9;font:700 34px "Inter Tight",sans-serif}
+.stx.scr2{fill:#8fd3dc;font-size:20px;font-weight:600}
+.obj{cursor:pointer;outline:none}
+.obj .lift,.obj .lift2{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.obj:hover .lift,.obj:focus-visible .lift{transform:translateY(-8px)}
+.obj:hover .lift2,.obj:focus-visible .lift2{transform:translate(-24px,116px) rotate(-5deg)}
+.tag rect{fill:var(--ink);transition:fill .2s}
+.tag text{fill:var(--bg);font:700 15px "Noto Sans KR",sans-serif}
+.obj:hover .tag rect,.obj:focus-visible .tag rect{fill:var(--red)}
+.obj:hover .tag text,.obj:focus-visible .tag text{fill:#fff}
+.obj:focus-visible .lift{outline:none;filter:drop-shadow(0 0 0 var(--red))}
+.swing{transform-origin:70px 12px;animation:swing 6s ease-in-out infinite}
+.obj:hover .swing{animation-play-state:paused}
+@keyframes swing{0%,100%{rotate:-1.5deg}50%{rotate:1.5deg}}
+.steam{animation:steam 3s ease-in-out infinite}
+@keyframes steam{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:.8;transform:translateY(-4px)}}
+.quick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 16px;background:var(--bg);border-top:1px solid var(--line)}
+.quick a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font:600 15px "Noto Sans KR",sans-serif}
+.quick a:hover,.quick a:focus-visible{background:var(--ink);color:var(--bg)}
+@media(max-width:760px){.whead{grid-template-columns:minmax(0,1fr)}.whead .side{padding-bottom:0}.scene .tag{display:none}}
+@media(prefers-reduced-motion:reduce){.swing,.steam{animation:none}.obj .lift,.obj .lift2{transition:none}}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:18px 28px;font-size:14px;color:var(--mute)}
 @media(max-width:900px){.bar{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .h9{display:none}.study{grid-template-columns:minmax(0,1fr)}.list{border-right:0;order:2}.plate{position:static;order:1;padding-left:0;border-bottom:1px solid var(--line)}.fig{max-height:none;max-width:460px}.sec,.about{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}.sub{grid-template-columns:minmax(0,1fr)}.sub div:nth-child(odd){border-right:0}.sub div:nth-child(even){padding-left:0}.item{grid-template-columns:2.6em minmax(0,1fr);padding-right:0}.item .st{grid-column:2}}
@@ -368,12 +403,163 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 </nav>
 
 <div id="homepage">
-<header class="hero pad" id="top">
-  <div><h1 class="big"><small>이것저것 모아 두는 곳</small>Workroom</h1><div class="gos"><a class="go" href="#schedule">일정 보기 →</a><a class="go" href="#business">개인 사업 보기 →</a><a class="go" href="#hobby">취미 보기 →</a><a class="go" href="#about">소개 →</a><a class="go" href="https://claude.ai/artifact/PDeQVCnhQvbdSTq1G7Hvwh" target="_blank" rel="noopener">지원사업 작업실 ↗</a></div></div>
-  <div class="side">
-    <p><b>장광호</b>의 작업실입니다. 만들고, 고치고, 기록하는 것들을 여기에 하나씩 모아 둘 생각입니다.</p>
-  </div>
+<header class="whead pad" id="top">
+  <h1 class="big"><small>이것저것 모아 두는 곳</small>Workroom</h1>
+  <p class="side"><b>장광호</b>의 작업실입니다. 벽에 걸린 것, 책상 위에 놓인 것을 눌러 보세요.</p>
 </header>
+<section class="room" aria-label="작업실 그림">
+  <svg class="scene" viewBox="0 0 1200 590" role="img" aria-label="작업실 벽과 책상. 달력은 일정, 엽서는 여행, 모니터는 게임, 액자는 사업, 사원증은 소개, 서류철은 지원사업으로 이어집니다.">
+    <defs>
+      <pattern id="peg" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="16" cy="16" r="3" fill="var(--wallhole)"/></pattern>
+      <linearGradient id="deskTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--desk1)"/><stop offset="1" stop-color="var(--desk2)"/></linearGradient>
+      <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f2a33"/><stop offset="1" stop-color="#0a1418"/></linearGradient>
+      <linearGradient id="spec3" x1="0" x2="1"><stop offset="0" stop-color="#36c2cf"/><stop offset=".5" stop-color="#f2c84b"/><stop offset="1" stop-color="#ff8a65"/></linearGradient>
+      <filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity=".18"/></filter>
+      <clipPath id="frameIn"><rect x="14" y="14" width="122" height="112" rx="2"/></clipPath>
+    </defs>
+    <rect width="1200" height="470" fill="var(--wall)"/>
+    <rect width="1200" height="470" fill="url(#peg)"/>
+    <rect y="0" width="1200" height="470" fill="url(#lightL)" opacity="0"/>
+    <!-- desk -->
+    <rect y="462" width="1200" height="26" fill="url(#deskTop)"/>
+    <rect y="488" width="1200" height="102" fill="var(--desk3)"/>
+    <rect y="462" width="1200" height="3" fill="#fff" opacity=".25"/>
+    <rect y="488" width="1200" height="10" fill="#000" opacity=".12"/>
+
+    <!-- wall clock -->
+    <g transform="translate(415 108)">
+      <circle r="52" fill="var(--paper)" stroke="var(--obj)" stroke-width="6" filter="url(#sh)"/>
+      <g stroke="var(--obj)" stroke-width="3" stroke-linecap="round"><line y1="-40" y2="-33"/><line y1="40" y2="33"/><line x1="-40" x2="-33"/><line x1="40" x2="33"/></g>
+      <line id="hH" y2="-22" stroke="var(--obj)" stroke-width="6" stroke-linecap="round"/>
+      <line id="hM" y2="-34" stroke="var(--obj)" stroke-width="4" stroke-linecap="round"/>
+      <circle r="5" fill="var(--red)"/>
+      <text y="78" text-anchor="middle" class="stx sm lbl">SEOUL</text>
+    </g>
+
+    <!-- calendar -> schedule -->
+    <a href="#schedule" class="obj" aria-label="일정 보기">
+      <g transform="translate(70 46)">
+        <g class="lift" filter="url(#sh)">
+          <rect width="236" height="300" rx="6" fill="var(--paper)"/>
+          <rect width="236" height="62" rx="6" fill="var(--red)"/><rect y="40" width="236" height="22" fill="var(--red)"/>
+          <circle cx="60" cy="6" r="7" fill="var(--obj)"/><circle cx="176" cy="6" r="7" fill="var(--obj)"/>
+          <text id="cMon" x="118" y="44" text-anchor="middle" class="stx wt">12월</text>
+          <text id="cDay" x="118" y="178" text-anchor="middle" class="stx day">3</text>
+          <text id="cWd" x="118" y="214" text-anchor="middle" class="stx md">목요일</text>
+          <line x1="22" x2="214" y1="236" y2="236" stroke="var(--soft2)" stroke-width="2"/>
+          <text x="22" y="262" class="stx xs mute">다음 일정</text>
+          <text id="cNext" x="22" y="284" class="stx sm">—</text>
+        </g>
+        <g class="tag" transform="translate(86 -40)"><rect width="64" height="30" rx="15"/><text x="32" y="20" text-anchor="middle">일정</text></g>
+      </g>
+    </a>
+
+    <!-- postcard + ticket -> travel -->
+    <a href="#travel" class="obj" aria-label="여행 보기">
+      <g transform="translate(476 178) rotate(-4)">
+        <g class="lift" filter="url(#sh)">
+          <rect width="236" height="150" rx="4" fill="var(--paper)"/>
+          <rect x="14" y="14" width="120" height="122" fill="#7cc4d6"/>
+          <path d="M14 104 Q50 84 80 98 T134 92 V136 H14Z" fill="#2e7f7b"/>
+          <circle cx="104" cy="44" r="14" fill="#ffd68a"/>
+          <rect x="170" y="14" width="50" height="58" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="195" y="50" text-anchor="middle" class="stx xs" fill="var(--red)">HKG</text>
+          <line x1="148" x2="220" y1="96" y2="96" stroke="var(--soft2)" stroke-width="2"/><line x1="148" x2="220" y1="116" y2="116" stroke="var(--soft2)" stroke-width="2"/>
+          <circle cx="118" cy="-6" r="8" fill="var(--red)"/>
+        </g>
+        <g class="lift2" transform="translate(-24 126) rotate(-5)" filter="url(#sh)">
+          <rect width="150" height="64" rx="6" fill="var(--obj)"/>
+          <line x1="112" x2="112" y1="6" y2="58" stroke="var(--paper)" stroke-dasharray="4 4" stroke-width="2" opacity=".5"/>
+          <text x="14" y="28" class="stx wt md">ICN → HKG</text>
+          <text x="14" y="50" class="stx wt xs" opacity=".75">2027.01.14</text>
+          <path d="M120 34 l18 -6 l-4 6 l4 6z" fill="var(--paper)"/>
+        </g>
+        <g class="tag" transform="translate(0 -40)"><rect width="64" height="30" rx="15"/><text x="32" y="20" text-anchor="middle">여행</text></g>
+      </g>
+    </a>
+
+    <!-- ID badge on hook -> about -->
+    <a href="#about" class="obj" aria-label="소개 보기">
+      <g transform="translate(1020 24)">
+        <circle cx="70" cy="10" r="8" fill="var(--obj)"/>
+        <path d="M70 12 L32 120 M70 12 L108 120" stroke="var(--red)" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <g class="lift swing" filter="url(#sh)">
+          <rect x="10" y="112" width="120" height="168" rx="10" fill="var(--paper)"/>
+          <rect x="52" y="104" width="36" height="16" rx="4" fill="var(--obj)"/>
+          <circle cx="70" cy="174" r="30" fill="var(--soft2)"/>
+          <circle cx="70" cy="166" r="12" fill="var(--obj)"/><path d="M48 198 Q70 174 92 198" fill="var(--obj)"/>
+          <text x="70" y="232" text-anchor="middle" class="stx md">장광호</text>
+          <text x="70" y="256" text-anchor="middle" class="stx xs mute">WORKROOM</text>
+        </g>
+        <g class="tag" transform="translate(-60 120)"><rect width="64" height="30" rx="15"/><text x="32" y="20" text-anchor="middle">소개</text></g>
+      </g>
+    </a>
+
+    <!-- monitor -> game -->
+    <a href="#game" class="obj" aria-label="게임 보기">
+      <g transform="translate(600 218)">
+        <rect x="140" y="214" width="56" height="34" fill="var(--ink2)"/>
+        <ellipse cx="168" cy="250" rx="80" ry="10" fill="var(--ink2)"/>
+        <g class="lift" filter="url(#sh)">
+          <rect width="336" height="214" rx="12" fill="var(--obj)"/>
+          <rect x="12" y="12" width="312" height="180" rx="4" fill="url(#scr)"/>
+          <text x="32" y="56" class="stx scr1">LoL 26.23</text>
+          <text x="32" y="96" class="stx scr2">TFT 19.1 · 프리즘 투어</text>
+          <rect x="32" y="124" width="120" height="8" rx="4" fill="#c8aa6e"/><rect x="32" y="142" width="200" height="8" rx="4" fill="#36c2cf" opacity=".7"/><rect x="32" y="160" width="160" height="8" rx="4" fill="var(--red)" opacity=".8"/>
+          <circle cx="300" cy="172" r="6" fill="#4cd964"/>
+        </g>
+        <g class="tag" transform="translate(272 -16)"><rect width="64" height="30" rx="15"/><text x="32" y="20" text-anchor="middle">게임</text></g>
+      </g>
+    </a>
+
+    <!-- lenticular frame -> business -->
+    <a href="#business" class="obj" aria-label="개인 사업 보기">
+      <g transform="translate(990 308)">
+        <path d="M30 140 L18 156 M120 140 L132 156" stroke="var(--ink2)" stroke-width="6" stroke-linecap="round"/>
+        <g class="lift" filter="url(#sh)">
+          <rect width="150" height="140" rx="6" fill="var(--obj)"/>
+          <g clip-path="url(#frameIn)">
+            <rect x="14" y="14" width="122" height="112" fill="#ffd9b8"/>
+            <circle cx="96" cy="50" r="16" fill="var(--red)"/>
+            <path d="M14 96 C40 74 70 82 136 70 V126 H14Z" fill="#3f9893"/>
+            <path d="M14 112 C50 98 90 104 136 96 V126 H14Z" fill="#1c5e63"/>
+            <g fill="#fff" opacity=".22"><rect x="20" y="14" width="3" height="112"/><rect x="32" y="14" width="3" height="112"/><rect x="44" y="14" width="3" height="112"/><rect x="56" y="14" width="3" height="112"/><rect x="68" y="14" width="3" height="112"/><rect x="80" y="14" width="3" height="112"/><rect x="92" y="14" width="3" height="112"/><rect x="104" y="14" width="3" height="112"/><rect x="116" y="14" width="3" height="112"/><rect x="128" y="14" width="3" height="112"/></g>
+          </g>
+          <rect x="14" y="14" width="122" height="4" fill="url(#spec3)"/>
+        </g>
+        <g class="tag" transform="translate(-74 54)"><rect width="64" height="30" rx="15"/><text x="32" y="20" text-anchor="middle">사업</text></g>
+      </g>
+    </a>
+
+    <!-- folder -> grant workroom -->
+    <a href="https://claude.ai/artifact/PDeQVCnhQvbdSTq1G7Hvwh" target="_blank" rel="noopener" class="obj" aria-label="지원사업 작업실 열기 (새 창)">
+      <g transform="translate(96 372)">
+        <g class="lift">
+          <rect x="18" y="0" width="170" height="86" fill="var(--paper)" transform="rotate(-3 100 40)"/>
+          <rect x="30" y="8" width="170" height="80" fill="var(--paper2)" transform="rotate(2 100 40)"/>
+          <path d="M0 30 H70 L84 16 H220 V92 H0Z" fill="#e8b84a"/>
+          <rect y="38" width="220" height="54" fill="#f2c84b"/>
+          <rect x="18" y="52" width="108" height="26" rx="3" fill="var(--paper)"/>
+          <text x="72" y="71" text-anchor="middle" class="stx sm">지원사업</text>
+        </g>
+        <g class="tag" transform="translate(150 -6)"><rect width="78" height="30" rx="15"/><text x="39" y="20" text-anchor="middle">지원 ↗</text></g>
+      </g>
+    </a>
+
+    <!-- decor: mug, plant, lamp light -->
+    <g transform="translate(470 410)">
+      <rect width="44" height="54" rx="6" fill="var(--red)"/><path d="M44 14 h10 a10 10 0 0 1 0 22 h-10" fill="none" stroke="var(--red)" stroke-width="6"/>
+      <path d="M12 -8 q6 -10 0 -18 M26 -8 q6 -10 0 -18" stroke="var(--mute)" stroke-width="3" fill="none" stroke-linecap="round" class="steam"/>
+    </g>
+    <g transform="translate(1158 382)">
+      <path d="M-22 80 L-16 40 H16 L22 80Z" fill="var(--ink2)"/>
+      <path d="M0 40 C-30 20 -26 -10 -6 -18 C-4 4 0 20 0 40 C4 16 10 -6 30 -12 C30 14 20 28 0 40" fill="#2e7f7b"/>
+    </g>
+  </svg>
+  <nav class="quick" aria-label="바로가기">
+    <a href="#schedule">일정</a><a href="#travel">여행</a><a href="#game">게임</a><a href="#business">사업</a><a href="#about">소개</a><a href="https://claude.ai/artifact/PDeQVCnhQvbdSTq1G7Hvwh" target="_blank" rel="noopener">지원사업 ↗</a>
+  </nav>
+</section>
 
 
 </div>
@@ -772,6 +958,18 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
     (async()=>{try{if(!window.claude||!window.claude.use)return;db=await window.claude.use('db');if(!db)return;
       Object.keys(PLANS).forEach(id=>{db.doc('travel/plan-'+id).onSnapshot(sn=>{const d=sn&&sn.data?sn.data():null;if(d){SAVED[id]={slots:d.slots||{},stay:d.stay,note:d.note};if(cur===id&&!editing&&!ov.hidden)render()}},()=>{})});
     }catch(e){}})();
+  }
+
+  {
+    const n=seoul(); const t=new Date(n.y,n.m,n.d);
+    const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+    set('cMon',`${n.m+1}월`); set('cDay',String(n.d)); set('cWd','일월화수목금토'[t.getDay()]+'요일'+(HOL[key(n.y,n.m,n.d)]?' · '+HOL[key(n.y,n.m,n.d)]:''));
+    const today=key(n.y,n.m,n.d);
+    const nx=EV.filter(e=>(e.end||e.date)>=today).sort((a,b)=>a.date.localeCompare(b.date))[0];
+    if(nx){const d=pd(nx.date);let tl=nx.title;if(tl.length>13)tl=tl.slice(0,12)+'…';set('cNext',`${d.getMonth()+1}.${d.getDate()} ${tl}`)}
+    const hands=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const H=+p.find(x=>x.type==='hour').value,M=+p.find(x=>x.type==='minute').value;
+      const hh=document.getElementById('hH'),mm=document.getElementById('hM');if(hh)hh.setAttribute('transform',`rotate(${(H%12)*30+M/2})`);if(mm)mm.setAttribute('transform',`rotate(${M*6})`)};
+    hands(); setInterval(hands,20000);
   }
 
   const clock = document.getElementById('clock');
