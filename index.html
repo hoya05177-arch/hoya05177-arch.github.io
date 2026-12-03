@@ -291,6 +291,19 @@ p{margin:0}
 .past summary:hover span{color:var(--red)}
 .past summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 #homepage .hero{min-height:calc(100svh - 120px);align-content:end}
+.bar{view-transition-name:topbar}
+::view-transition-old(root){animation:pgOut .22s ease-in both}
+::view-transition-new(root){animation:pgIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pgOut{to{opacity:0;transform:translateY(-14px)}}
+@keyframes pgIn{from{opacity:0;transform:translateY(22px)}}
+.pg-in .big{animation:ttlUp .8s cubic-bezier(.16,.9,.24,1) both}
+.pg-in .big small{animation:fadeUp .6s .05s cubic-bezier(.2,.8,.2,1) both}
+.pg-in .side,.pg-in .gos{animation:fadeUp .6s .18s cubic-bezier(.2,.8,.2,1) both}
+.pg-in>section,.pg-in>main{animation:fadeUp .7s .28s cubic-bezier(.2,.8,.2,1) both}
+.hcol.pg-in{animation:fadeUp .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ttlUp{from{opacity:0;transform:translateY(.35em);letter-spacing:-.02em}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.pg-in *{animation:none!important}}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:18px 28px;font-size:14px;color:var(--mute)}
 @media(max-width:900px){.bar{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .h9{display:none}.study{grid-template-columns:minmax(0,1fr)}.list{border-right:0;order:2}.plate{position:static;order:1;padding-left:0;border-bottom:1px solid var(--line)}.fig{max-height:none;max-width:460px}.sec,.about{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}.sub{grid-template-columns:minmax(0,1fr)}.sub div:nth-child(odd){border-right:0}.sub div:nth-child(even){padding-left:0}.item{grid-template-columns:2.6em minmax(0,1fr);padding-right:0}.item .st{grid-column:2}}
@@ -511,16 +524,34 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   };
   ($('art').addEventListener||(()=>{})).call($('art'),'click', ()=>show(cur));
 
-  const route = ()=>{
-    const h = location.hash.slice(1);
-    const pages = {schedule:'schedpage', index:'schedpage', about:'aboutpage', business:'bizpage', hobby:'hobbypage', travel:'hobbypage', game:'hobbypage'};
-    const cur = pages[h];
-    document.getElementById('homepage').hidden = !!cur;
-    Object.values(pages).forEach(id=>document.getElementById(id).hidden = id!==cur);
-    document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on', !!cur && pages[a.getAttribute('href').slice(1)]===cur));
+  const PAGES = {schedule:'schedpage', index:'schedpage', about:'aboutpage', business:'bizpage', hobby:'hobbypage', travel:'hobbypage', game:'hobbypage'};
+  const STILL = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lastPage = null, first = true;
+  const pageEl = id => document.getElementById(id || 'homepage');
+  const swap = (h, cur) => {
+    pageEl('homepage').hidden = !!cur;
+    [...new Set(Object.values(PAGES))].forEach(id=>document.getElementById(id).hidden = id!==cur);
+    document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on', !!cur && PAGES[a.getAttribute('href').slice(1)]===cur));
     if(cur==='hobbypage'){const g=h==='game';document.getElementById('panTravel').hidden=g;document.getElementById('panGame').hidden=!g;document.getElementById('tabTravel').setAttribute('aria-selected',String(!g));document.getElementById('tabGame').setAttribute('aria-selected',String(g));}
     if(cur || h==='') window.scrollTo(0,0);
     else if(h){const t=document.getElementById(h); if(t) t.scrollIntoView();}
+  };
+  const playIn = el => {if(STILL||!el)return;el.classList.remove('pg-in');void el.offsetWidth;el.classList.add('pg-in')};
+  const route = ()=>{
+    const h = location.hash.slice(1);
+    const cur = PAGES[h] || null;
+    const samePage = (cur||'homepage') === (lastPage||'homepage') && !first;
+    if(samePage){
+      swap(h, cur);
+      if(cur==='hobbypage') playIn(document.querySelector('.hsec .hcol:not([hidden])'));
+    } else if(!first && !STILL && document.startViewTransition){
+      document.startViewTransition(()=>swap(h, cur));
+      playIn(pageEl(cur));
+    } else {
+      swap(h, cur);
+      if(!first) playIn(pageEl(cur));
+    }
+    lastPage = cur || 'homepage'; first = false;
   };
   window.addEventListener('hashchange', route); route();
 
