@@ -421,7 +421,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   <p class="side"><b>장광호</b>의 작업실입니다. 벽에 걸린 것, 책상 위에 놓인 것을 눌러 보세요.</p>
 </header>
 <section class="room" aria-label="작업실 그림">
-  <svg class="scene" viewBox="0 0 1200 560" role="img" aria-label="작업실 벽과 책상 선 그림. 달력은 일정, 엽서는 여행, 모니터는 게임, 액자는 사업, 사원증은 소개, 서류철은 지원사업으로 이어집니다.">
+  <svg class="scene" viewBox="0 0 1200 560" role="img" aria-label="작업실 벽과 책상 선 그림. 달력은 일정, 엽서는 여행, 게임 컨트롤러와 모니터는 게임, 액자는 사업, 사원증은 소개, 서류철은 지원사업으로 이어집니다.">
     <defs>
       <pattern id="peg" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.6" fill="var(--line)" opacity=".35"/></pattern>
     </defs>
@@ -512,7 +512,17 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
           <line x1="32" x2="190" y1="166" y2="166" class="sb c"/>
           <circle cx="290" cy="172" r="5" class="sb d"/>
         </g>
-        <g class="tag" transform="translate(256 -44)"><rect width="64" height="30" rx="15"/><text x="32" y="20" text-anchor="middle">게임</text></g>
+        
+      </g>
+      <g transform="translate(694 372)" class="ctrl">
+        <g class="lift ln">
+          <path d="M40 4 H140 C166 4 178 22 184 44 L192 74 C196 92 180 100 166 88 L146 68 H34 L14 88 C0 100 -16 92 -12 74 L-4 44 C2 22 14 4 40 4Z" class="fillbg thick"/>
+          <path d="M30 30 h10 v-10 h10 v10 h10 v10 h-10 v10 h-10 v-10 h-10z" class="inkfill"/>
+          <circle cx="140" cy="22" r="6" class="inkfill"/><circle cx="154" cy="36" r="6" class="redfill"/><circle cx="126" cy="36" r="6" class="inkfill"/><circle cx="140" cy="50" r="6" class="inkfill"/>
+          <circle cx="70" cy="56" r="10"/><circle cx="112" cy="56" r="10"/>
+          <line x1="84" x2="98" y1="28" y2="28"/>
+        </g>
+        <g class="tag" transform="translate(162 -192)"><rect width="64" height="30" rx="15"/><text x="32" y="20" text-anchor="middle">게임</text></g>
       </g>
     </a>
 
