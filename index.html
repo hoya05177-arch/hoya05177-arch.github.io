@@ -290,6 +290,7 @@ p{margin:0}
 .past[open] summary::after{content:"−"}
 .past summary:hover span{color:var(--red)}
 .past summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#homepage .hero{min-height:calc(100svh - 120px);align-content:end}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:18px 28px;font-size:14px;color:var(--mute)}
 @media(max-width:900px){.bar{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .h9{display:none}.study{grid-template-columns:minmax(0,1fr)}.list{border-right:0;order:2}.plate{position:static;order:1;padding-left:0;border-bottom:1px solid var(--line)}.fig{max-height:none;max-width:460px}.sec,.about{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}.sub{grid-template-columns:minmax(0,1fr)}.sub div:nth-child(odd){border-right:0}.sub div:nth-child(even){padding-left:0}.item{grid-template-columns:2.6em minmax(0,1fr);padding-right:0}.item .st{grid-column:2}}
@@ -299,20 +300,30 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 <body>
 <nav class="bar pad" aria-label="메뉴">
   <a href="#"><span class="dot"></span>광호의 작업실</a>
-  <div class="links"><a href="#index">일정</a><a href="#business">사업</a><a href="#hobby">취미</a><a href="#about">소개</a></div>
+  <div class="links"><a href="#schedule">일정</a><a href="#business">사업</a><a href="#hobby">취미</a><a href="#about">소개</a></div>
   <span class="tag clk" id="clock" aria-label="서울 현재 시각"></span>
 </nav>
 
 <div id="homepage">
 <header class="hero pad" id="top">
-  <div><h1 class="big"><small>이것저것 모아 두는 곳</small>Workroom</h1><div class="gos"><a class="go" href="#business">개인 사업 보기 →</a><a class="go" href="#hobby">취미 보기 →</a><a class="go" href="https://claude.ai/artifact/PDeQVCnhQvbdSTq1G7Hvwh" target="_blank" rel="noopener">지원사업 작업실 ↗</a></div></div>
+  <div><h1 class="big"><small>이것저것 모아 두는 곳</small>Workroom</h1><div class="gos"><a class="go" href="#schedule">일정 보기 →</a><a class="go" href="#business">개인 사업 보기 →</a><a class="go" href="#hobby">취미 보기 →</a><a class="go" href="#about">소개 →</a><a class="go" href="https://claude.ai/artifact/PDeQVCnhQvbdSTq1G7Hvwh" target="_blank" rel="noopener">지원사업 작업실 ↗</a></div></div>
   <div class="side">
     <p><b>장광호</b>의 작업실입니다. 만들고, 고치고, 기록하는 것들을 여기에 하나씩 모아 둘 생각입니다.</p>
   </div>
 </header>
 
-<main>
-  <section class="study pad" id="index" aria-label="일정">
+
+</div>
+
+<div id="schedpage" hidden>
+  <header class="hero pad">
+    <h1 class="big"><small>장광호의 일정</small>Schedule</h1>
+    <div class="side">
+      <p>앞으로 2주 동안의 일정과 달력입니다. 날짜를 누르면 그날 일정만 볼 수 있어요.</p>
+      <a class="go" href="#">← Workroom으로 돌아가기</a>
+    </div>
+  </header>
+  <section class="study pad" aria-label="일정">
     <div class="list">
       <div class="lh"><b class="ptl">일정</b><span class="tag" id="count"></span></div>
       <div class="evbar"><span id="evScope">다가오는 일정</span><button type="button" class="evall" id="evAll" hidden>전체 보기</button></div>
@@ -332,10 +343,17 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
       </div>
       </aside>
   </section>
+</div>
 
-
-
-  <section class="sec pad" id="about">
+<div id="aboutpage" hidden>
+  <header class="hero pad">
+    <h1 class="big"><small>장광호 소개</small>About</h1>
+    <div class="side">
+      <p>작업실 주인 소개와 연락처입니다.</p>
+      <a class="go" href="#">← Workroom으로 돌아가기</a>
+    </div>
+  </header>
+  <section class="sec pad">
     <h2>장광호<span class="h2s">연락은 메일로 편하게 주세요</span></h2>
     <div class="about">
       <div>
@@ -349,7 +367,6 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
       </div>
     </div>
   </section>
-</main>
 </div>
 
 <div id="hobbypage" hidden>
@@ -496,7 +513,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 
   const route = ()=>{
     const h = location.hash.slice(1);
-    const pages = {business:'bizpage', hobby:'hobbypage', travel:'hobbypage', game:'hobbypage'};
+    const pages = {schedule:'schedpage', index:'schedpage', about:'aboutpage', business:'bizpage', hobby:'hobbypage', travel:'hobbypage', game:'hobbypage'};
     const cur = pages[h];
     document.getElementById('homepage').hidden = !!cur;
     Object.values(pages).forEach(id=>document.getElementById(id).hidden = id!==cur);
