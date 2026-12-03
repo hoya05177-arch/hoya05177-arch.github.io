@@ -361,8 +361,11 @@ p{margin:0}
 .scene{display:block;width:100%;height:auto;max-height:76svh;margin:0 auto}
 .scene .ln,.scene .ln *{stroke:var(--ink);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
 .scene .thick{stroke-width:4}
-.scene .ctrl .ln,.scene .ctrl .ln *{stroke-width:3.4}
-.scene .ctrl .thick{stroke-width:6}
+.scene .ctrl .ln,.scene .ctrl .ln *{stroke-width:2.6}
+.scene .ctrl .thin{stroke-width:1.6}
+.scene .ctrl .side{fill:var(--soft)}
+.scene .ctrl .well{fill:var(--soft)}
+.scene .ctrl .pad{fill:var(--bg)}
 .scene .thin,.scene .thin *{stroke-width:1.2}
 .scene .fillbg{fill:var(--bg)}
 .scene .inkfill{fill:var(--ink);stroke:var(--ink)}
@@ -542,30 +545,22 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
     </a>
 
     <a href="#game" class="obj" aria-label="게임 보기">
-      <g transform="translate(752 370)" class="tag"><rect width="64" height="30" rx="15"/><text x="32" y="20" text-anchor="middle">게임</text></g>
-      <g transform="translate(724 412) scale(.58)" class="ctrl">
+      <g transform="translate(748 346)" class="tag"><rect width="64" height="30" rx="15"/><text x="32" y="20" text-anchor="middle">게임</text></g>
+      <g transform="translate(712 393) scale(.62)" class="ctrl">
         <g class="lift ln">
-          <path d="M40 4 H140 C166 4 178 22 184 44 L192 74 C196 92 180 100 166 88 L146 68 H34 L14 88 C0 100 -16 92 -12 74 L-4 44 C2 22 14 4 40 4Z" class="fillbg thick"/>
-          <path d="M30 30 h10 v-10 h10 v10 h10 v10 h-10 v10 h-10 v-10 h-10z" class="inkfill"/>
-          <circle cx="140" cy="22" r="6" class="inkfill"/><circle cx="154" cy="36" r="6" class="redfill"/><circle cx="126" cy="36" r="6" class="inkfill"/><circle cx="140" cy="50" r="6" class="inkfill"/>
-          <circle cx="70" cy="56" r="10"/><circle cx="112" cy="56" r="10"/>
-          <line x1="84" x2="98" y1="28" y2="28"/>
+          <path d="M40 26 C44 10 72 6 92 12 L92 22 Z" class="fillbg"/>
+          <path d="M180 26 C176 10 148 6 128 12 L128 22 Z" class="fillbg"/>
+          <path d="M50 20 C70 11 150 11 170 20 C196 30 210 60 214 92 C217 112 200 122 186 112 L160 88 C150 82 70 82 60 88 L34 112 C20 122 3 112 6 92 C10 60 24 30 50 20 Z" transform="translate(0 10)" class="side"/>
+          <path d="M6 92 L6 102 M214 92 L214 102 M34 112 L34 122 M186 112 L186 122" />
+          <path d="M50 20 C70 11 150 11 170 20 C196 30 210 60 214 92 C217 112 200 122 186 112 L160 88 C150 82 70 82 60 88 L34 112 C20 122 3 112 6 92 C10 60 24 30 50 20 Z" class="fillbg"/>
+          <rect x="86" y="24" width="48" height="28" rx="6" class="pad"/>
+          <line x1="96" x2="124" y1="31" y2="31" class="thin"/>
+          <rect x="72" y="26" width="8" height="5" rx="2.5" class="inkfill"/><rect x="140" y="26" width="8" height="5" rx="2.5" class="inkfill"/>
+          <g transform="translate(0 -4)"><path d="M50 38 h12 v12 h12 v12 h-12 v12 h-12 v-12 h-12 v-12 h12z" transform="translate(0 2.5)" class="inkfill"/><path d="M50 38 h12 v12 h12 v12 h-12 v12 h-12 v-12 h-12 v-12 h12z" class="fillbg"/></g>
+          <ellipse cx="164" cy="38.5" rx="7" ry="6.5" class="inkfill"/><circle cx="164" cy="36" r="7" class="fillbg"/><ellipse cx="178" cy="52.5" rx="7" ry="6.5" class="inkfill"/><circle cx="178" cy="50" r="7" class="redfill"/><ellipse cx="150" cy="52.5" rx="7" ry="6.5" class="inkfill"/><circle cx="150" cy="50" r="7" class="fillbg"/><ellipse cx="164" cy="66.5" rx="7" ry="6.5" class="inkfill"/><circle cx="164" cy="64" r="7" class="fillbg"/>
+          <circle cx="86" cy="72" r="15" class="well"/><ellipse cx="86" cy="75" rx="11" ry="10" class="inkfill"/><circle cx="86" cy="71" r="11" class="fillbg"/><circle cx="86" cy="71" r="6.5" class="thin"/><circle cx="134" cy="72" r="15" class="well"/><ellipse cx="134" cy="75" rx="11" ry="10" class="inkfill"/><circle cx="134" cy="71" r="11" class="fillbg"/><circle cx="134" cy="71" r="6.5" class="thin"/>
+          <circle cx="110" cy="62" r="4" class="inkfill"/>
         </g>
-        
-      </g>
-    </a>
-
-    <a href="#business" class="obj" aria-label="개인 사업 보기">
-      <g transform="translate(990 314)">
-        <path d="M34 144 L22 156 M116 144 L128 156" class="ln"/>
-        <g class="lift ln">
-          <rect width="150" height="144" class="fillbg thick"/>
-          <rect x="14" y="14" width="122" height="116"/>
-          <g class="thin"><line x1="26" y1="20" x2="26" y2="124"/><line x1="38" y1="20" x2="38" y2="124"/><line x1="50" y1="20" x2="50" y2="124"/><line x1="62" y1="20" x2="62" y2="124"/><line x1="74" y1="20" x2="74" y2="124"/><line x1="86" y1="20" x2="86" y2="124"/><line x1="98" y1="20" x2="98" y2="124"/><line x1="110" y1="20" x2="110" y2="124"/><line x1="122" y1="20" x2="122" y2="124"/></g>
-          <path d="M14 100 C44 78 74 90 136 74"/>
-          <circle cx="98" cy="52" r="15" class="redfill"/>
-        </g>
-        <g class="tag" transform="translate(-68 108)"><rect width="64" height="30" rx="15"/><text x="32" y="20" text-anchor="middle">사업</text></g>
       </g>
     </a>
 
